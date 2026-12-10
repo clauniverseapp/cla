@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLA, l'assistente offline</title>
+<meta name="claude:search" content="Sito di presentazione dell'app Android CLA: un assistente con quattro personaggi animati che ricorda impegni, medicine e spese senza internet. Spiega passo passo come si usa con le schermate dell'app e animazioni allo scorrimento, e ha una sezione per scaricare gli APK con codice QR. Simile alla pagina di un'app su uno store, in toni pastello.">
+<meta name="description" content="CLA è un assistente per Android che funziona senza internet: impegni, medicine, spese, diario, album e giochi, con Claudia, Claudio, Cla e Claudine.">
+<link rel="icon" href="img/icona.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm: a friendly helper explained to the whole family, grandparents included
+   IDEA the app's own paper planner: cream pages, white cards, a character looking out of a round porthole
+   PICTURE a phone with the real Home screen, the four assistants animated in portholes around it
+   COLOUR always light: cream, mint, sky, lavender, rose and peach pastel bands, soft teal for buttons (no dark theme, as Nicolo asked)
+   TYPE Nunito heavy for titles and text, Caveat handwriting for the little notes, like in the album
+   LAYOUT hero split phone/text on laptop, stacked on phone; a guided tour with a sticky phone that changes screen as you scroll */
+:root{color-scheme:light;--bg:#fffaf2;--card:#fff;--ink:#33404a;--soft:#6b7580;--line:#efe6d8;--teal:#9fd6cf;--teal-d:#3f8a83;--band:#d4efeb;--rosa:#fbe3ea;--rosa-i:#a5607a;--salvia:#e1f3e4;--salvia-i:#4f8a63;--cielo:#ddeffb;--cielo-i:#4f7d9c;--lav:#ebe4f8;--lav-i:#7a6ca3;--pesca:#ffe9d6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal-d)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:900}
+h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;font-weight:800}
+p{margin:.5em 0}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.penna{font-family:Caveat,cursive;font-size:24px;color:var(--teal-d);line-height:1.1}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--card);color:var(--ink);border:2px solid var(--line);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid var(--teal-d);outline-offset:3px}
+.btn.main{background:#5fb0a8;color:#fff;border-color:#5fb0a8}
+/* navigazione */
+nav{position:sticky;top:0;z-index:20;background:rgb(255 250 242/.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:70px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--ink);text-decoration:none}.logo img{width:38px;height:38px;border-radius:11px}.logo img.marchio{width:auto;height:54px;border-radius:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}.logo:hover img.marchio{transform:rotate(-4deg) scale(1.06)}
+.menu{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-weight:700;font-size:15px}.menu a{color:var(--ink);text-decoration:none;padding:6px 0}.menu a:hover{color:var(--teal-d)}
+.menu a.scarica{background:#5fb0a8;color:#fff;padding:6px 14px;border-radius:999px}
+@media(max-width:700px){.menu a:not(.scarica){display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 20%,#fbe3ea 0 18%,transparent 40%),radial-gradient(circle at 90% 85%,#ebe4f8 0 20%,transparent 45%),radial-gradient(circle at 70% 10%,#fff1c9 0 12%,transparent 35%),linear-gradient(135deg,#d4efeb,#e3f1fb 55%,#efe8fa);border-radius:0 0 50% 50%/0 0 48px 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px 40px}
+.hero h1{color:#2e5a58}.hero .lead{color:#4d6668}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.chips span{background:#ffffffc0;color:#3f6664;padding:6px 13px;border-radius:999px;font-weight:700;font-size:15px}
+.scena{position:relative;aspect-ratio:1/1.05;max-width:520px;width:100%;justify-self:center}
+.tel{position:absolute;left:50%;top:2%;width:52%;transform:translateX(-50%);border-radius:34px;padding:9px;background:#fff;box-shadow:0 30px 60px -24px rgb(80 90 120/.35),inset 0 0 0 2px #ece6f3}
+.tel img{border-radius:26px;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.oblo{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--card);box-shadow:0 12px 30px -10px rgb(0 0 0/.35);animation:galleggia 6s ease-in-out infinite}
+.oblo img{width:100%;height:100%;object-fit:cover}
+.oblo.a{left:0;top:8%;background:var(--rosa)}.oblo.b{right:0;top:2%;background:var(--salvia);animation-delay:-1.5s}.oblo.c{left:3%;bottom:8%;background:var(--cielo);animation-delay:-3s}.oblo.d{right:2%;bottom:14%;background:var(--lav);animation-delay:-4.5s}
+@keyframes galleggia{50%{transform:translateY(-12px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 24px}.scena{max-width:420px}}
+/* punti forti */
+.forti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.forti div{background:var(--card);border-radius:22px;padding:20px;border:1px solid var(--line)}
+.forti div:nth-child(1){background:var(--rosa)}.forti div:nth-child(2){background:var(--salvia)}.forti div:nth-child(3){background:var(--pesca)}.forti div:nth-child(4){background:var(--lav)}.forti div{border:0}
+.forti b{display:block;font-size:19px;margin-bottom:4px}.forti p{color:var(--soft);font-size:15.5px;margin:0}
+.forti svg{width:36px;height:36px;margin-bottom:10px;color:var(--teal-d)}
+@media(max-width:900px){.forti{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.forti{grid-template-columns:1fr}}
+/* assistenti */
+.ass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.pers{border-radius:26px;padding:22px 18px 20px;text-align:center}
+.pers .viso{width:min(150px,70%);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;overflow:hidden;border:6px solid var(--card)}
+.pers .viso img{width:100%;height:100%}
+.pers h3{font-size:24px}.pers p{font-size:15.5px;margin:.3em 0 0}
+.p1{background:var(--rosa)}.p1 h3{color:var(--rosa-i)}.p2{background:var(--salvia)}.p2 h3{color:var(--salvia-i)}.p3{background:var(--cielo)}.p3 h3{color:var(--cielo-i)}.p4{background:var(--lav)}.p4 h3{color:var(--lav-i)}
+.umori{display:flex;justify-content:center;gap:8px;margin-top:12px}.umori img{width:58px;height:58px;border-radius:50%;border:3px solid var(--card)}
+@media(max-width:900px){.ass{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* parla */
+.parla{background:var(--cielo)}
+.parla .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.chat{display:flex;flex-direction:column;gap:12px}
+.riga{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px;min-height:56px;font-weight:700}
+.riga .t{flex:1}.riga .t::after{content:'';display:inline-block;width:2px;height:1.1em;background:var(--teal-d);vertical-align:-3px;margin-left:2px;animation:lamp 1s steps(1) infinite}
+@keyframes lamp{50%{opacity:0}}
+.mic{width:42px;height:42px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;flex:none}.mic svg{width:20px;height:20px;color:var(--rosa-i)}
+.esito{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:20px;padding:14px 16px;border-left:6px solid var(--teal);min-height:84px;transition:opacity .4s}
+.esito .ora{font-weight:900;font-size:20px;white-space:nowrap}.esito small{display:block;color:var(--soft);font-size:14px}
+.esempi{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.esempi button{font:700 15px Nunito,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}.esempi button.on{border-color:var(--teal-d);color:var(--teal-d)}
+@media(max-width:860px){.parla .wrap{grid-template-columns:1fr}}
+/* tour */
+.tour .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.fisso{position:sticky;top:90px;align-self:start;height:min(78vh,720px);display:grid;place-items:center}
+.fisso .tel{position:relative;left:auto;top:auto;transform:none;width:auto;height:100%;aspect-ratio:390/844}
+.fisso .tel img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);opacity:0;transition:opacity .5s}.fisso .tel img.on{opacity:1}
+.passo{min-height:52vh;display:flex;flex-direction:column;justify-content:center;padding-block:30px}
+.passo .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c,var(--teal));color:#3a4650;font-weight:900;margin-bottom:12px}
+.passo ul{padding-left:1.2em;margin:.4em 0}.passo li{margin:.25em 0}
+.passo .mini{display:none}
+.voce{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-weight:700;font-size:15px;margin:3px 4px 3px 0}
+@media(max-width:900px){.tour .wrap{grid-template-columns:1fr}.fisso{display:none}.passo{min-height:0;padding-block:26px;border-bottom:1px solid var(--line)}.passo .mini{display:block;width:min(260px,70%);margin:16px auto 0;border-radius:24px;border:7px solid #fff;box-shadow:0 14px 30px -14px rgb(80 90 120/.4);aspect-ratio:390/844;object-fit:cover;object-position:top}}
+/* galleria */
+.galleria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px}
+.galleria figure{flex:none;width:210px;margin:0;scroll-snap-align:start}
+.galleria img{border-radius:22px;border:6px solid #fff;box-shadow:0 10px 24px -12px rgb(80 90 120/.35);aspect-ratio:390/844;object-fit:cover;object-position:top}
+.galleria figcaption{font-weight:700;font-size:15px;text-align:center;margin-top:8px}
+.frecce{display:flex;gap:8px;justify-content:flex-end}.frecce button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+/* privacy */
+.privacy{background:linear-gradient(135deg,#d4efeb,#e1f3e4)}
+.privacy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.privacy h2,.privacy p{color:#2e5a58}
+.file{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 20px 40px -20px rgb(80 90 120/.3);font-size:15.5px}
+.file .fr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}.file .fr:last-child{border:0}
+.file .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:900}
+@media(max-width:860px){.privacy .wrap{grid-template-columns:1fr}}
+/* scarica */
+.apk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.apk article{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.apk article.top{border:3px solid var(--teal)}
+.apk .tag{align-self:flex-start;font-size:13px;font-weight:800;background:var(--salvia);color:var(--salvia-i);padding:3px 10px;border-radius:999px}
+.apk p{color:var(--soft);font-size:15.5px;margin:0}
+.qr{width:150px;height:150px;align-self:center;border-radius:14px;background:#fff;padding:8px;display:grid;place-items:center;text-align:center;font-size:13px;color:#5d6670;margin-top:auto}
+.qr svg{width:100%;height:100%}
+.apk .btn{justify-content:center}
+.nota{margin-top:14px;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.apk{grid-template-columns:1fr}}
+.passi{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px;padding:0;list-style:none}
+.passi li{counter-increment:p;background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line);font-size:15.5px}
+.passi li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#3a4650;font-weight:900;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15.5px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 18px;margin-top:10px}summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px}details p{color:var(--soft);margin-top:0}
+footer{background:linear-gradient(135deg,#ebe4f8,#fbe3ea);color:#4d5560;padding:36px 0;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center}footer a{color:#3f8a83;font-weight:800}
+/* comparsa allo scorrimento: solo se lo script è attivo */
+.js .su{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .su.sx{transform:translateX(-70px) rotate(-3deg)}.js .su.dx{transform:translateX(70px) rotate(3deg)}
+.js .su.pop{transform:scale(.6) translateY(40px);transition:opacity .6s ease,transform .9s cubic-bezier(.34,1.56,.64,1)}
+.js .su.giro{transform:perspective(900px) rotateX(55deg) translateY(60px);transform-origin:50% 100%}
+.js .su.cade{transform:translateY(-50px) rotate(-6deg);transition:opacity .6s ease,transform 1s cubic-bezier(.34,1.56,.64,1)}
+.js .su.vista{opacity:1;transform:none}
+.js .su.d1{transition-delay:.12s}.js .su.d2{transition-delay:.24s}.js .su.d3{transition-delay:.36s}.js .su.d4{transition-delay:.48s}.js .su.d5{transition-delay:.6s}
+.js .vista .viso{animation:saluta 1.2s .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes saluta{0%{transform:scale(.5) rotate(-20deg)}60%{transform:scale(1.08) rotate(6deg)}100%{transform:none}}
+.js .passo.su .num{transform:scale(0);transition:transform .7s .2s cubic-bezier(.34,1.56,.64,1)}.js .passo.vista .num{transform:none}
+.js .passo.su .voce{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.js .passo.vista .voce{opacity:1;transform:none}
+.js .passo.vista .voce:nth-of-type(2){transition-delay:.15s}
+.fisso .tel{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.fisso .tel.salta{transform:scale(.96) rotate(-1.5deg)}
+.forti div,.pers,.apk article,.passi li,.galleria figure{transition:transform .3s ease}.forti div:hover,.pers:hover,.apk article:hover,.passi li:hover{transform:translateY(-6px) rotate(-.5deg)}
+.galleria figure.su{transition-property:opacity,transform}
+.paral{will-change:transform}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.oblo{animation:none}.js .su,.js .passo.su .num,.js .passo.su .voce{opacity:1;transform:none;transition:none}.js .vista .viso{animation:none}.paral{transform:none!important}.riga .t::after{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#inizio" aria-label="CLA, torna all'inizio"><img class="marchio" src="img/logo.webp" alt="CLA"></a>
+<div class="menu"><a href="#cosa">Cosa fa</a><a href="#assistenti">Assistenti</a><a href="#come">Come si usa</a><a href="#dati">I tuoi dati</a><a href="#domande">Domande</a><a class="scarica" href="#scarica">Scarica</a></div></div></nav>
+
+<header class="hero" id="inizio"><div class="wrap">
+  <div>
+    <p class="penna">ciao, sono CLA</p>
+    <h1>Impegni, medicine e spese in un'app che funziona senza internet</h1>
+    <p class="lead">Scrivi o di' a voce «domani alle 10 dentista» e CLA se lo ricorda. C'è un assistente simpatico che ti parla, e tutti i tuoi dati restano nel telefono.</p>
+    <div class="chips"><span>Niente internet</span><span>Gratis</span><span>Per tutta la famiglia</span><span>Android 8 e successivi</span></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn main" href="#scarica">Scarica l'app</a><a class="btn" href="#come">Guarda come si usa</a></div>
+  </div>
+  <div class="scena paral" data-v=".12">
+    <div class="tel"><img src="img/claudia-home.webp" alt="La Home di CLA con Claudia, la settimana e gli impegni di oggi"></div>
+    <div class="oblo a"><img src="anim/claudia_parla.webp" alt="Claudia che parla"></div>
+    <div class="oblo b"><img src="anim/claudio_felice.webp" alt="Claudio felice"></div>
+    <div class="oblo c"><img src="anim/cla_sano.webp" alt="Cla che mangia sano"></div>
+    <div class="oblo d"><img src="anim/claudine_parla.webp" alt="Claudine che parla"></div>
+  </div>
+</div></header>
+
+<section class="band" id="cosa" style="background:linear-gradient(180deg,#fffaf2,#fff3e3)"><div class="wrap">
+  <h2 class="su">Quello che serve ogni giorno, in un posto solo</h2>
+  <p class="lead su d1">CLA nasce per chi vuole un aiuto semplice: niente account, niente pubblicità, niente da configurare.</p>
+  <div class="forti">
+    <div class="su pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Agenda e promemoria</b><p>Impegni, compleanni e pagamenti con la notifica all'ora giusta, anche ad app chiusa.</p></div>
+    <div class="su pop d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg><b>Medicine</b><p>Ti ricorda le pillole ogni giorno e tiene il conto di quelle già prese.</p></div>
+    <div class="su pop d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></svg><b>Spese e tessere</b><p>Entrate, uscite, risparmi e le tessere fedeltà da mostrare alla cassa.</p></div>
+    <div class="su pop d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>A voce</b><p>Parli come parleresti a una persona. Il riconoscimento della voce lavora sul telefono.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="assistenti" style="background:#fff3e3"><div class="wrap">
+  <h2 class="su">Scegli chi ti aiuta</h2>
+  <p class="lead su d1">Al primo avvio scegli il tuo assistente. Ognuno ha la sua voce, i suoi colori e le sue espressioni: è felice quando fai le cose, si preoccupa se salti una medicina, fa ginnastica con te. Puoi cambiarlo quando vuoi.</p>
+  <div class="ass">
+    <div class="pers p1 su cade"><div class="viso"><img src="anim/claudia_felice.webp" alt="Claudia"></div><h3>Claudia</h3><p>Voce femminile, toni rosa cipria.</p><div class="umori"><img src="anim/claudia_burger.webp" alt="Claudia con patatine"></div></div>
+    <div class="pers p2 su cade d1"><div class="viso"><img src="anim/claudio_allena.webp" alt="Claudio si allena"></div><h3>Claudio</h3><p>Voce maschile profonda, toni verde salvia.</p><div class="umori"><img src="anim/claudio_acqua.webp" alt="Claudio beve acqua"></div></div>
+    <div class="pers p3 su cade d2"><div class="viso"><img src="anim/cla_felice.webp" alt="Cla"></div><h3>Cla</h3><p>Un piccolo alieno con la voce da robot, toni celeste.</p><div class="umori"><img src="anim/cla_sano.webp" alt="Cla mangia sano"></div></div>
+    <div class="pers p4 su cade d3"><div class="viso"><img src="anim/claudine_allena.webp" alt="Claudine si allena"></div><h3>Claudine</h3><p>Voce femminile profonda, toni lavanda.</p><div class="umori"><img src="anim/claudine_parla.webp" alt="Claudine parla"></div></div>
+  </div>
+</div></section>
+
+<section class="band parla"><div class="wrap">
+  <div>
+    <h2 class="su">Scrivi come se parlassi</h2>
+    <p class="lead su d1">Non ci sono moduli da riempire. Nella barra in basso scrivi la frase, o tocca il microfono e dilla. CLA capisce giorno, ora, quanto hai speso, quale medicina, e mette tutto al posto giusto.</p>
+    <div class="esempi su d2" id="esempi"></div>
+  </div>
+  <div class="chat su dx d1" aria-live="polite">
+    <div class="riga"><span class="t" id="frase"></span><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div>
+    <div class="esito" id="esito"><span class="ora" id="eOra"></span><div><b id="eTit"></b><small id="eSub"></small></div></div>
+    <p class="penna" id="eDove" style="margin:4px 0 0 8px"></p>
+  </div>
+</div></section>
+
+<section class="band tour" id="come" style="background:linear-gradient(180deg,#fffaf2,#f6f1fc)"><div class="wrap">
+  <div class="fisso" aria-hidden="true"><div class="tel" id="telTour"></div></div>
+  <div id="passi">
+    <h2 class="su">Come si usa, pagina per pagina</h2>
+    <p class="lead su">Scorri la pagina: per ogni passo vedi la schermata dell'app.</p>
+  </div>
+</div></section>
+
+<section class="band" style="background:#f6f1fc"><div class="wrap">
+  <div style="display:flex;align-items:end;gap:16px;flex-wrap:wrap;justify-content:space-between"><h2 class="su">Altre schermate</h2><div class="frecce"><button type="button" id="gPrima" aria-label="Indietro">‹</button><button type="button" id="gDopo" aria-label="Avanti">›</button></div></div>
+  <div class="galleria" id="galleria" tabindex="0" aria-label="Schermate di CLA"></div>
+</div></section>
+
+<section class="band privacy" id="dati"><div class="wrap">
+  <div>
+    <h2 class="su">I tuoi dati restano tuoi</h2>
+    <p class="su d1">CLA non ha il permesso di usare internet: Android stesso le impedisce di mandare qualcosa fuori dal telefono. Non ci sono account, server o pubblicità.</p>
+    <p class="su d2">Per cambiare telefono, o per avere una copia, salvi i dati in un file protetto da password. Lo mandi a te stesso su WhatsApp o per email e lo apri con CLA sull'altro telefono. Il backup completo comprende anche le foto dell'album.</p>
+  </div>
+  <div class="file su dx d1">
+    <div class="fr su dx"><span class="ic" style="background:var(--salvia);color:var(--salvia-i)">TXT</span><div><b>CLA-dati.txt</b><br><span style="color:var(--soft)">Tutti i dati, cifrati con la tua password</span></div></div>
+    <div class="fr su dx"><span class="ic" style="background:var(--cielo);color:var(--cielo-i)">ZIP</span><div><b>Backup completo</b><br><span style="color:var(--soft)">I dati più le foto degli album, in Download/CLA</span></div></div>
+    <div class="fr su dx"><span class="ic" style="background:var(--rosa);color:var(--rosa-i)">↗</span><div><b>Unisci o sostituisci</b><br><span style="color:var(--soft)">Quando apri un file puoi aggiungerlo ai dati che hai già</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="scarica" style="background:linear-gradient(180deg,#fffaf2,#fdeef2)"><div class="wrap">
+  <h2 class="su">Scarica CLA</h2>
+  <p class="lead su d1">Scegli una delle due versioni: hanno le stesse funzioni. Inquadra il QR con la fotocamera del telefono, oppure tocca il pulsante dal telefono stesso.</p>
+  <div class="apk" id="apk"></div>
+  <p class="nota su" id="versione"></p>
+  <h3 class="su" style="margin-top:40px">Come si installa</h3>
+  <ol class="passi">
+    <li class="su giro">Scarica il file .apk dal telefono, oppure mandalo a te stesso su WhatsApp o per email.</li>
+    <li class="su giro d1">Toccalo. Android chiede di consentire l'installazione «da questa fonte»: tocca Impostazioni e attivala.</li>
+    <li class="su giro d2">Tocca Installa. Se Play Protect avvisa, scegli «Installa comunque»: succede perché l'app non viene dal Play Store.</li>
+    <li class="su giro d3">Apri CLA dall'icona con la spirale e scegli il tuo assistente.</li>
+  </ol>
+  <h3 class="su" style="margin-top:40px">I permessi, e perché</h3>
+  <div class="scroll su"><table><thead><tr><th>Permesso</th><th>Quando lo chiede</th><th>A cosa serve</th></tr></thead><tbody>
+    <tr><td><b>Notifiche</b></td><td>Al primo avvio</td><td>Promemoria di impegni, medicine, pagamenti e compleanni</td></tr>
+    <tr><td><b>Microfono</b></td><td>La prima volta che tocchi il microfono</td><td>Dettare invece di scrivere</td></tr>
+    <tr><td><b>Contatti</b></td><td>Se importi la rubrica</td><td>Copiare nomi, numeri e compleanni</td></tr>
+    <tr><td><b>Accesso all'utilizzo e Mostra sopra le altre app</b></td><td>Solo se usi la Concentrazione con le app consentite</td><td>Riportarti in CLA se apri un'app non consentita</td></tr>
+  </tbody></table></div>
+  <p class="nota">Puoi sempre dire di no: CLA continua a funzionare, senza quella cosa.</p>
+</div></section>
+
+<section class="band" id="domande" style="background:#fdeef2"><div class="wrap">
+  <h2 class="su">Domande</h2>
+  <details class="su sx"><summary>Serve una connessione a internet?</summary><p>No, mai. Il microfono funziona offline se nel telefono c'è il riconoscimento vocale italiano scaricato (di solito in Impostazioni, Google, Voce, Riconoscimento offline).</p></details>
+  <details class="su sx"><summary>Quanto costa?</summary><p>Niente. Non ci sono abbonamenti, acquisti dentro l'app o pubblicità.</p></details>
+  <details class="su sx"><summary>App normale o Launcher: quale scelgo?</summary><p>Se non sei sicuro, prendi l'app normale: si apre come tutte le altre app. Il Launcher è per chi vuole CLA come schermata Home del telefono, con l'elenco di tutte le app e le categorie. Si può tornare alla Home di prima quando si vuole, dalle impostazioni di Android.</p></details>
+  <details class="su sx"><summary>Funziona sul mio telefono?</summary><p>Su tutti i telefoni Android dalla versione 8 in su. Alcune cose usano funzioni del telefono: la foto del piatto riconosciuto funziona solo dove c'è Gemini Nano, per esempio sui Pixel recenti.</p></details>
+  <details class="su sx"><summary>Un promemoria non è arrivato. Perché?</summary><p>Alcuni telefoni bloccano le app in background per risparmiare batteria. Vai in Impostazioni, App, CLA, Batteria e scegli «Senza restrizioni».</p></details>
+  <details class="su sx"><summary>Come aggiorno CLA?</summary><p>Scarica la nuova versione e installala sopra: i dati restano. Prima di un aggiornamento è comunque una buona idea salvare i dati dal menu ⚙️.</p></details>
+  <details class="su sx"><summary>Cos'è CLA Telefono?</summary><p>Un'app in più, facoltativa: quando ricevi una chiamata mostra una scheda con la foto e la città del contatto presi da CLA.</p></details>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#inizio"><img class="marchio" src="img/logo.webp" alt="CLA"></a><span>App per Android che funziona senza internet. Gratuita, senza pubblicità.</span><a href="#scarica" style="margin-left:auto">Scarica</a></div></footer>
+
+<script src="qrcode.js"></script>
+<script>
+{
+/* ===== Dove sono gli APK =====
+   Su GitHub Pages (utente.github.io/repo) il sito trova da solo le Release di GitHub.
+   Altrimenti scrivi qui utente e nome del repository. */
+const GITHUB = {utente: '', repo: ''};
+const VERSIONE = '2.77';
+
+document.documentElement.classList.add('js');
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+// --- frasi di esempio con la macchina da scrivere ---
+const FRASI = [
+  ['domani alle 10 dentista', '10:00', 'Dentista', 'Domani · promemoria all\'ora', 'Finisce in Home e nel calendario'],
+  ['ho speso 23 euro al supermercato', '23 €', 'Supermercato', 'Uscita di oggi · categoria Spesa', 'Finisce in Spese'],
+  ['ogni giorno alle 8 pillola della pressione', '08:00', 'Pillola della pressione', 'Medicina · ogni giorno', 'Ti avvisa ogni mattina'],
+  ['ho chiuso la porta di casa', '✓', 'Ho chiuso la porta di casa', 'Segnato alle 18:42', 'Lo ritrovi in Quick, se ti viene il dubbio'],
+  ['ho messo il passaporto nel cassetto della scrivania', '📍', 'Passaporto', 'Nel cassetto della scrivania', 'Chiedi «dov\'è il passaporto?»'],
+  ['ho bevuto due bicchieri d\'acqua', '💧', '2 bicchieri d\'acqua', 'Pasti e acqua · 5 di 8 oggi', 'Lo vedi nel Riepilogo del giorno'],
+];
+let fi = 0, timer = null;
+const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#esempi').innerHTML = FRASI.map((f, i) => `<button type="button" data-i="${i}">${esc(f[0])}</button>`).join('');
+function mostra(i) {
+  clearTimeout(timer); fi = i;
+  const [t, ora, tit, sub, dove] = FRASI[i];
+  document.querySelectorAll('#esempi button').forEach((b, k) => b.classList.toggle('on', k === i));
+  const es = $('#esito'); es.style.opacity = 0;
+  let n = ridotto ? t.length : 0;
+  const scrivi = () => {
+    $('#frase').textContent = t.slice(0, n);
+    if (n < t.length) { n++; timer = setTimeout(scrivi, 45); return; }
+    $('#eOra').textContent = ora; $('#eTit').textContent = tit; $('#eSub').textContent = sub; $('#eDove').textContent = dove; es.style.opacity = 1;
+    timer = setTimeout(() => mostra((fi + 1) % FRASI.length), 3800);
+  };
+  scrivi();
+}
+$('#esempi').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(+b.dataset.i); });
+mostra(0);
+
+// --- il giro guidato ---
+const PASSI = [
+  ['claudia-home', 'La Home', 'In alto c\'è il tuo assistente che ti dice cosa c\'è oggi. Sotto vedi la settimana: i pallini colorati sono gli impegni di ogni giorno. Poi la lista di oggi, con il segno di spunta per dire «fatto».', ['domani alle 15 parrucchiere', 'cosa devo fare oggi?']],
+  ['claudine-cal', 'Il calendario', 'Giorno, settimana, mese o anno. Feste e compleanni sono già segnati, i tuoi impegni hanno il colore della loro categoria.', ['il 24 cena dai nonni']],
+  ['claudia-quick', 'Quick', 'Le cose che si fanno di corsa e poi ci si chiede «l\'avrò fatto?»: porta chiusa, gas spento, macchina chiusa. Un tocco e resta segnato con l\'ora. Nella stessa pagina c\'è «Dove l\'ho messo».', ['ho spento il gas', 'dove sono le chiavi della cantina?']],
+  ['claudio-rubrica', 'La Rubrica', 'I tuoi contatti con compleanno, categorie e un contatto per le emergenze. Da qui chiami o scrivi su WhatsApp con un tocco.', ['il compleanno di Marco è il 10 dicembre']],
+  ['cla-diario', 'Il Diario', 'Note e liste divise in quaderni, e l\'Album foto: copertine a tema, foto come polaroid, didascalie scritte a penna sul retro e tanti sticker.', ['lista della spesa: latte, pane, mele']],
+  ['claudia-tool', 'I Tool', 'Strumenti in più, tutti in un posto: Riepilogo del giorno, Ciclo e gravidanza, Pasti e acqua, Palestra, Concentrazione, Ginnastica per la mente.', []],
+  ['claudio-pasti', 'Pasti e acqua', 'Segni cosa mangi e quanta acqua bevi. CLA conta le calorie, e sui telefoni con Gemini Nano riconosce il piatto da una foto, sempre senza internet.', ['a pranzo pasta al pomodoro']],
+  ['claudio-bilancio', 'Riepilogo del giorno', 'In un colpo d\'occhio: pasti, acqua, movimento, minuti di concentrazione e giochi fatti. Puoi guardare anche gli ultimi 7 giorni.', []],
+  ['cla-concentra', 'Concentrazione', 'Un timer per studiare o lavorare senza distrazioni. Puoi lasciare aperte solo le app utili e le chiamate. Coi minuti cresce una pianta, che poi finisce nel libro botanico.', ['voglio concentrarmi']],
+  ['cla-mente', 'Ginnastica per la mente', 'Cinque giochi brevi: Memory, Sequenza di colori, Calcoli veloci, Parola nascosta e Puzzle. Ogni gioco tiene il tuo record.', ['allena la mente']],
+  ['claudia-puzzle', 'Puzzle', 'Da 4 pezzi per i bimbi fino a 1000 per gli appassionati, con i disegni di CLA o con le foto del tuo album. Trascini i pezzi dal contenitore alla plancia. Puoi uscire quando vuoi: la partita resta salvata.', ['puzzle']],
+  ['claudine-io', 'Io', 'L\'omino in alto apre i tuoi dati, la scheda d\'emergenza da mostrare al medico (gruppo sanguigno, allergie, farmaci) e le misure di pressione, glicemia e peso, con il grafico.', ['pressione 130 su 85']],
+];
+const voci = v => v.length ? `<p>${v.map(x => `<span class="voce">«${esc(x)}»</span>`).join('')}</p>` : '';
+$('#passi').insertAdjacentHTML('beforeend', PASSI.map(([img, t, d, v], i) => `<article class="passo su ${i % 2 ? 'dx' : 'sx'}" data-img="${img}" style="--c:${['#fbe3ea','#e1f3e4','#ddeffb','#ebe4f8','#ffe9d6','#d4efeb'][i % 6]}"><span class="num">${i + 1}</span><h3 style="font-size:28px">${esc(t)}</h3><p class="lead" style="color:var(--ink)">${esc(d)}</p>${v.length ? '<p class="penna" style="font-size:22px;margin-bottom:0">prova a dire</p>' : ''}${voci(v)}<img class="mini" src="img/${img}.webp" alt="Schermata: ${esc(t)}" loading="lazy"></article>`).join(''));
+$('#telTour').innerHTML = PASSI.map(([img, t], i) => `<img src="img/${img}.webp" alt="" ${i ? 'loading="lazy"' : ''} class="${i ? '' : 'on'}" data-img="${img}">`).join('');
+const cambia = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = e.target.dataset.img;
+  document.querySelectorAll('#telTour img').forEach(im => im.classList.toggle('on', im.dataset.img === k));
+  const tt = $('#telTour'); if (!ridotto) { tt.classList.add('salta'); setTimeout(() => tt.classList.remove('salta'), 260); }
+}), {rootMargin: '-45% 0px -45% 0px'});
+document.querySelectorAll('.passo').forEach(p => cambia.observe(p));
+
+// --- galleria ---
+const GAL = [['claudio-home', 'Claudio'], ['cla-home', 'Cla'], ['claudine-home', 'Claudine'], ['claudine-album', 'Album foto'], ['claudine-cal', 'Calendario del mese'], ['cla-concentra', 'Concentrazione'], ['claudio-pasti', 'Acqua del giorno'], ['claudio-rubrica', 'Rubrica']];
+const G = $('#galleria');
+G.innerHTML = GAL.map(([f, t], i) => `<figure class="su dx d${Math.min(i, 5)}"><img src="img/${f}.webp" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}</figcaption></figure>`).join('');
+const sposta = d => G.scrollBy({left: d * 226, behavior: ridotto ? 'auto' : 'smooth'});
+$('#gPrima').onclick = () => sposta(-1); $('#gDopo').onclick = () => sposta(1);
+G.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') sposta(-1); if (e.key === 'ArrowRight') sposta(1); });
+
+// --- download e QR ---
+let {utente, repo} = GITHUB;
+if (!utente && /\.github\.io$/.test(location.hostname)) { utente = location.hostname.split('.')[0]; repo = repo || location.pathname.split('/').filter(Boolean)[0] || utente + '.github.io'; }
+const link = f => utente && repo ? `https://github.com/${utente}/${repo}/releases/latest/download/${f}` : '';
+const APK = [
+  ['CLA-app.apk', 'CLA', 'Consigliata', 'L\'app normale: la apri dall\'icona come tutte le altre.', true],
+  ['CLA-launcher.apk', 'CLA Launcher', 'Come schermata Home', 'Le stesse funzioni, e in più CLA può diventare la Home del telefono, con l\'elenco delle app.', false],
+  ['CLA-Telefono.apk', 'CLA Telefono', 'Facoltativa', 'Un\'aggiunta: sulle chiamate in arrivo mostra la scheda del contatto con foto e città.', false],
+];
+function qr(url) {
+  try { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({cellSize: 4, margin: 0, scalable: true}); } catch (e) { return ''; }
+}
+$('#apk').innerHTML = APK.map(([f, n, tag, d, top], i) => {
+  const u = link(f);
+  return `<article class="su pop d${i} ${top ? 'top' : ''}"><span class="tag">${esc(tag)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="qr">${u ? qr(u) : 'Il QR compare quando i file sono pubblicati su GitHub'}</div>${u ? `<a class="btn ${top ? 'main' : ''}" href="${esc(u)}">Scarica ${esc(f)}</a>` : `<span class="btn" aria-disabled="true" style="opacity:.6">Presto disponibile</span>`}</article>`;
+}).join('');
+$('#versione').textContent = `Versione ${VERSIONE}. Per Android 8 e successivi. Circa 12 MB l'app, 0,2 MB CLA Telefono.` + (utente && repo ? '' : ' I link si attivano quando i file sono pubblicati.');
+
+// --- comparsa allo scorrimento ---
+// entrano scendendo; tornando su si richiudono quando arrivano verso il fondo dello schermo, così si vede il movimento
+const tutti = [...document.querySelectorAll('.su')]; let rq2 = 0;
+const controlla = () => {
+  rq2 = 0; const H = innerHeight;
+  for (const el of tutti) {
+    const t = el.getBoundingClientRect().top;
+    if (t < H * .86) el.classList.add('vista'); else if (t > H * .94) el.classList.remove('vista');
+  }
+};
+addEventListener('scroll', () => { if (!rq2) rq2 = requestAnimationFrame(controlla); }, {passive: true});
+addEventListener('resize', controlla);
+document.getElementById('galleria').addEventListener('scroll', () => { if (!rq2) rq2 = requestAnimationFrame(controlla); }, {passive: true});
+controlla();
+// parallasse leggera: gli oblò e il telefono si muovono a velocità diverse
+if (!ridotto) {
+  const ob = [...document.querySelectorAll('.oblo')], sc = document.querySelector('.scena'); let rq = 0;
+  const muovi = () => { rq = 0; const y = scrollY; if (y > innerHeight * 1.3) return; sc.style.transform = `translateY(${y * .12}px)`; ob.forEach((o, i) => { o.style.translate = `${(i % 2 ? 1 : -1) * y * .08}px ${-y * (.1 + i * .05)}px`; }); };
+  addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(muovi); }, {passive: true});
+}
+}
+</script>
+</body>
+</html>
